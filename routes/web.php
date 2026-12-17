@@ -1,14 +1,10 @@
 <?php
 
+use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\PeriodeController;
 use App\Http\Controllers\ProdiController;
 use App\Http\Controllers\PraktikumController;
 use Illuminate\Support\Facades\Route;
-
-// Route::get('/', function () {
-//     return view('welcome');
-// });
-
 
 Route::get('/', function () {
     return view('dashboard');
@@ -24,3 +20,5 @@ Route::resource('prodi', ProdiController::class)->except('show');
 Route::get('/laporan/prodi', [ProdiController::class, 'cetak'])->name('laporan.prodi');
 
 Route::resource('praktikum', PraktikumController::class)->except('show');
+
+Route::resource('categories', CategoryController::class)->except('show');
