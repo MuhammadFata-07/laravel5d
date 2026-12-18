@@ -1,16 +1,26 @@
 <?php
 
-use App\Http\Controllers\CourseController;
-use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\PeriodeController;
-use App\Http\Controllers\ProdiController;
 use App\Http\Controllers\PraktikumController;
+use App\Http\Controllers\ProdiController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('dashboard');
-});
-Route::view('/dashboard', 'dashboard')->name('dashboard');
+/*
+|--------------------------------------------------------------------------
+| Rute fitur Adaptio
+|--------------------------------------------------------------------------
+| Setiap file di folder routes/features dimuat otomatis, jadi fitur baru
+| cukup menambah file di sana tanpa mengubah file ini lagi.
+*/
+foreach (glob(__DIR__ . '/features/*.php') as $file) {
+    require $file;
+}
+
+/*
+|--------------------------------------------------------------------------
+| Bawaan project dosen (dipertahankan agar tidak ada yang rusak)
+|--------------------------------------------------------------------------
+*/
 Route::view('/tables', 'tables')->name('tables');
 Route::view('/edit', 'edit')->name('edit');
 
@@ -21,7 +31,3 @@ Route::resource('prodi', ProdiController::class)->except('show');
 Route::get('/laporan/prodi', [ProdiController::class, 'cetak'])->name('laporan.prodi');
 
 Route::resource('praktikum', PraktikumController::class)->except('show');
-
-Route::resource('categories', CategoryController::class)->except('show');
-
-Route::resource('courses', CourseController::class)->except('show');
