@@ -86,21 +86,6 @@
                     </ul>
                 </li>
 
-
-                <li class="nav-item">
-                    <a href="{{ route('categories.index') }}" class="nav-link">
-                        <i class="nav-icon bi bi-tags"></i>
-                        <p>Kategori Kursus</p>
-                    </a>
-                </li>
-
-                <li class="nav-item">
-                    <a href="{{ route('courses.index') }}" class="nav-link">
-                        <i class="nav-icon bi bi-journal-bookmark"></i>
-                        <p>Kursus</p>
-                    </a>
-                </li>
-                
                 <li class="nav-header">LAPORAN</li>
                 <li class="nav-item">
                     <a href="{{ route('laporan.periode') }}" target="_blank" class="nav-link">
