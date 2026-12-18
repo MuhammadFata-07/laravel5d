@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\CourseController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\PeriodeController;
 use App\Http\Controllers\ProdiController;
@@ -22,3 +23,5 @@ Route::get('/laporan/prodi', [ProdiController::class, 'cetak'])->name('laporan.p
 Route::resource('praktikum', PraktikumController::class)->except('show');
 
 Route::resource('categories', CategoryController::class)->except('show');
+
+Route::resource('courses', CourseController::class)->except('show');
