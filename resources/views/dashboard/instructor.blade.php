@@ -31,7 +31,7 @@
         <div class="col-md-6 col-xl-4">
             <div class="card class-card h-100">
                 <div class="card-body">
-                    <h3 class="fs-6 fw-bold mb-1">{{ $classroom->name }}</h3>
+                    <h3 class="fs-6 fw-bold mb-1"><a href="{{ route('instructor.classrooms.show', $classroom) }}" class="stretched-link text-decoration-none text-reset">{{ $classroom->name }}</a></h3>
                     <div class="text-secondary small mb-3">{{ $classroom->course->title ?? '-' }}</div>
                     <span class="code-chip">{{ $classroom->code }}</span>
                     <span class="text-secondary small ms-2"><i class="bi bi-people"></i> {{ $classroom->students_count }} siswa</span>

@@ -31,7 +31,7 @@
         <div class="col-md-6 col-xl-4">
             <div class="card class-card h-100">
                 <div class="card-body">
-                    <h3 class="fs-6 fw-bold mb-1">{{ $enrollment->classroom->name }}</h3>
+                    <h3 class="fs-6 fw-bold mb-1"><a href="{{ route('student.classrooms.show', $enrollment->classroom) }}" class="stretched-link text-decoration-none text-reset">{{ $enrollment->classroom->name }}</a></h3>
                     <div class="text-secondary small mb-3">{{ $enrollment->classroom->course->title ?? '-' }}</div>
                     <div class="d-flex justify-content-between small mb-1">
                         <span>Progress</span><span class="fw-semibold">{{ $enrollment->progress_percent }}%</span>
