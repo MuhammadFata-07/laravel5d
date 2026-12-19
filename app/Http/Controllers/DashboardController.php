@@ -20,7 +20,7 @@ class DashboardController extends Controller
                 'courseCount' => $user->courses()->count(),
                 'classroomCount' => $classroomIds->count(),
                 'studentCount' => Enrollment::whereIn('classroom_id', $classroomIds)->distinct()->count('user_id'),
-                'toGradeCount' => Submission::whereIn('assignment_id', $assignmentIds)->whereNull('score')->count(),
+                'toGradeCount' => Submission::whereIn('assignment_id', $assignmentIds)->whereIn('status', ['submitted', 'late'])->count(),
                 'classrooms' => $user->taughtClassrooms()->with('course')->withCount('students')->latest()->take(6)->get(),
             ]);
         }
