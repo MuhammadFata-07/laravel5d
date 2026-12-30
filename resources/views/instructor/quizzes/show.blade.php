@@ -41,7 +41,7 @@
                         </ul>
                     </div>
                     <div class="text-nowrap">
-                        <span class="badge text-bg-light border">bobot {{ $question->weight }}</span>
+                        <span class="badge border bg-body-secondary text-body">bobot {{ $question->weight }}</span>
                         <a href="{{ route('instructor.quizzes.questions.edit', [$quiz, $question]) }}" class="btn btn-sm btn-outline-secondary">Ubah</a>
                         <form action="{{ route('instructor.quizzes.questions.destroy', [$quiz, $question]) }}" method="POST" class="d-inline"
                               onsubmit="return confirm('Hapus soal ini?')">

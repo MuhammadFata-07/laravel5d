@@ -3,8 +3,9 @@
 @section('title', 'Kursus')
 
 @section('content')
-<div class="d-flex align-items-center mb-4">
+<div class="d-flex flex-wrap align-items-center gap-2 mb-4">
     <h1 class="page-title fs-3 mb-0 me-auto">Kursus saya</h1>
+    @include('partials._search', ['action' => route('instructor.courses.index'), 'placeholder' => 'Cari kursus...'])
     <a href="{{ route('instructor.courses.create') }}" class="btn btn-brand">
         <i class="bi bi-plus-lg me-1"></i> Buat kursus
     </a>
@@ -13,10 +14,10 @@
 <div class="row g-3">
     @forelse ($courses as $course)
         <div class="col-md-6 col-xl-4">
-            <div class="card class-card h-100">
+            <div class="card h-100">
                 <div class="card-body d-flex flex-column">
                     <div class="mb-2">
-                        <span class="badge text-bg-light border">{{ $course->category->name ?? 'Tanpa kategori' }}</span>
+                        <span class="badge border bg-body-secondary text-body">{{ $course->category->name ?? 'Tanpa kategori' }}</span>
                         <span class="badge text-bg-{{ $course->is_published ? 'success' : 'secondary' }}">
                             {{ $course->is_published ? 'Terbit' : 'Draf' }}
                         </span>

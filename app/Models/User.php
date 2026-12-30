@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -23,6 +24,22 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    public function isAdmin(): bool
+    {
+        return $this->role === 'admin';
+    }
+
+    public function roleLabel(): string
+    {
+        return ['admin' => 'Admin', 'instructor' => 'Pengajar', 'student' => 'Siswa'][$this->role] ?? $this->role;
+    }
+
+    // Has-Many-Through: modul milik pengajar melalui kursus-kursusnya
+    public function modules(): HasManyThrough
+    {
+        return $this->hasManyThrough(Module::class, Course::class, 'instructor_id', 'course_id');
     }
 
     public function isInstructor(): bool

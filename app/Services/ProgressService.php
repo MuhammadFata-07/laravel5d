@@ -6,12 +6,13 @@ use App\Models\Classroom;
 use App\Models\Enrollment;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 
 class ProgressService
 {
     /**
-     * Hitung ulang progress siswa di sebuah kelas
-     * (modul selesai dibanding total modul kursus), lalu simpan ke enrollments.
+     * Hitung ulang progress siswa di sebuah kelas (modul selesai dibanding total modul kursus).
+     * Saat mencapai 100% untuk pertama kali: terbitkan sertifikat dan beri 50 poin.
      */
     public static function refresh(User $user, Classroom $classroom): int
     {
@@ -29,18 +30,29 @@ class ProgressService
             ->where('classroom_id', $classroom->id)
             ->first();
 
-        if ($enrollment) {
-            $enrollment->progress_percent = $percent;
+        if (! $enrollment) {
+            return $percent;
+        }
 
-            if ($percent === 100) {
-                $enrollment->status = 'completed';
-                $enrollment->completed_at = $enrollment->completed_at ?? now();
-            } else {
-                $enrollment->status = 'active';
-                $enrollment->completed_at = null;
-            }
+        $enrollment->progress_percent = $percent;
 
-            $enrollment->save();
+        if ($percent === 100) {
+            $enrollment->status = 'completed';
+            $enrollment->completed_at = $enrollment->completed_at ?? now();
+        } else {
+            $enrollment->status = 'active';
+            $enrollment->completed_at = null;
+        }
+
+        $enrollment->save();
+
+        if ($percent === 100 && ! $enrollment->certificate()->exists()) {
+            do {
+                $code = 'RK-' . strtoupper(Str::random(8));
+            } while (\App\Models\Certificate::where('certificate_code', $code)->exists());
+
+            $enrollment->certificate()->create(['certificate_code' => $code, 'issued_at' => now()]);
+            PointsService::award($user, 50);
         }
 
         return $percent;

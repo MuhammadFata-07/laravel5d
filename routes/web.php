@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
-| Rute fitur Adaptio
+| Rute fitur Ruang Kelas
 |--------------------------------------------------------------------------
 | Setiap file di folder routes/features dimuat otomatis, jadi fitur baru
 | cukup menambah file di sana tanpa mengubah file ini lagi.

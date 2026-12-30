@@ -14,9 +14,20 @@
     @if ($module->content_type === 'text')
         <div style="white-space: pre-line">{{ $module->content }}</div>
     @elseif ($module->content_type === 'video')
-        <p class="text-secondary">Materi ini berupa video.</p>
-        <div><a href="{{ $module->content_url }}" target="_blank" rel="noopener" class="btn btn-brand">
-            <i class="bi bi-play-circle me-1"></i> Buka video</a></div>
+        @php
+            preg_match('~(?:youtube\.com/(?:watch\?(?:.*&)?v=|embed/|shorts/)|youtu\.be/)([A-Za-z0-9_-]{11})~', (string) $module->content_url, $yt);
+        @endphp
+        @if (! empty($yt[1]))
+            <div class="ratio ratio-16x9 mb-3">
+                <iframe src="https://www.youtube-nocookie.com/embed/{{ $yt[1] }}" title="{{ $module->title }}"
+                        allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+            </div>
+            <div><a href="{{ $module->content_url }}" target="_blank" rel="noopener" class="small">Buka di YouTube</a></div>
+        @else
+            <p class="text-secondary">Materi ini berupa video.</p>
+            <div><a href="{{ $module->content_url }}" target="_blank" rel="noopener" class="btn btn-brand">
+                <i class="bi bi-play-circle me-1"></i> Buka video</a></div>
+        @endif
     @else
         <p class="text-secondary">Materi ini berupa dokumen PDF.</p>
         <div><a href="{{ $module->content_url }}" target="_blank" rel="noopener" class="btn btn-brand">

@@ -9,17 +9,11 @@
         'stream' => 'Pengumuman',
         'assignments.index' => 'Tugas',
         'quizzes.index' => 'Kuis',
+        'grades' => 'Nilai',
     ];
 @endphp
 
-@push('styles')
-<style>
-    .nav-pills .nav-link { color: var(--ink); border-radius: 10px; font-weight: 600; }
-    .nav-pills .nav-link.active { background: var(--brand); color: #fff; }
-</style>
-@endpush
-
-<div class="card class-card mb-3">
+<div class="card mb-3">
     <div class="card-body d-flex flex-wrap align-items-center gap-3">
         <div class="me-auto">
             <h1 class="page-title fs-3 mb-1">{{ $classroom->name }}</h1>

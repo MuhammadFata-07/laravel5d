@@ -18,33 +18,34 @@ use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
 /**
- * Data contoh Adaptio.
+ * Data contoh Ruang Kelas.
  * Semua akun memakai kata sandi: password
- *   pengajar@adaptio.test
- *   siswa1@adaptio.test ... siswa4@adaptio.test
+ *   aristoteles@ruangkelas.test (pengajar)
+ *   alexander@ruangkelas.test (siswa)
+ *   siswa2@ruangkelas.test ... siswa4@ruangkelas.test
  */
-class AdaptioSeeder extends Seeder
+class RuangKelasSeeder extends Seeder
 {
     public function run(): void
     {
         // ---------- Pengguna ----------
         $teacher = User::create([
-            'name' => 'Budi Santoso',
-            'email' => 'pengajar@adaptio.test',
+            'name' => 'Aristoteles',
+            'email' => 'aristoteles@ruangkelas.test',
             'password' => 'password',
             'role' => 'instructor',
         ]);
-        $teacher->profile()->create(['bio' => 'Pengajar pemrograman web.']);
+        $teacher->profile()->create(['bio' => 'Pengajar yang suka membuat belajar jadi menyenangkan.']);
 
         $students = collect([
-            ['Aulia Rahma', 60],
+            ['Alexander', 60],
             ['Bima Pratama', 10],
             ['Citra Lestari', 0],
             ['Dimas Saputra', 20],
         ])->map(function ($data, $i) {
             $student = User::create([
                 'name' => $data[0],
-                'email' => 'siswa' . ($i + 1) . '@adaptio.test',
+                'email' => $i === 0 ? 'alexander@ruangkelas.test' : 'siswa' . ($i + 1) . '@ruangkelas.test',
                 'password' => 'password',
                 'role' => 'student',
             ]);
@@ -52,7 +53,7 @@ class AdaptioSeeder extends Seeder
 
             return $student;
         });
-        [$aulia, $bima, $citra, $dimas] = $students->all();
+        [$alexander, $bima, $citra, $dimas] = $students->all();
 
         // ---------- Kategori ----------
         $programming = Category::create(['name' => 'Pemrograman', 'slug' => 'pemrograman']);
@@ -96,7 +97,7 @@ class AdaptioSeeder extends Seeder
         $uiuxModules = [];
         foreach ([
             ['Apa itu UI dan UX', 'text', 'UI adalah tampilan, UX adalah pengalaman menggunakan produk.', null],
-            ['Prinsip Desain Visual', 'video', null, 'https://www.youtube.com/watch?v=dQw4w9WgXcQ'],
+            ['Prinsip Desain Visual', 'video', null, 'https://www.youtube.com/watch?v=aqz-KE-bpKQ'],
             ['Wireframe dan Prototipe', 'text', 'Wireframe adalah sketsa kasar tata letak sebelum desain akhir dibuat.', null],
         ] as [$title, $type, $content, $url]) {
             $uiuxModules[] = Module::create([
@@ -165,7 +166,7 @@ class AdaptioSeeder extends Seeder
 
         // ---------- Anggota kelas dan progress (dihitung dari modul yang selesai) ----------
         $completed = [
-            [$aulia, $classPhp, [0, 1, 2], $phpModules],
+            [$alexander, $classPhp, [0, 1, 2], $phpModules],
             [$bima, $classPhp, [0], $phpModules],
             [$citra, $classPhp, [], $phpModules],
             [$dimas, $classUx, [0, 1], $uiuxModules],
@@ -186,8 +187,8 @@ class AdaptioSeeder extends Seeder
             }
         }
 
-        // ---------- Percobaan kuis: Aulia lulus, Bima tidak lulus ----------
-        QuizAttempt::create(['user_id' => $aulia->id, 'quiz_id' => $quizVariable->id, 'score' => 100, 'is_passed' => true, 'taken_at' => now()->subDays(2)]);
+        // ---------- Percobaan kuis: Alexander lulus, Bima tidak lulus ----------
+        QuizAttempt::create(['user_id' => $alexander->id, 'quiz_id' => $quizVariable->id, 'score' => 100, 'is_passed' => true, 'taken_at' => now()->subDays(2)]);
         QuizAttempt::create(['user_id' => $bima->id, 'quiz_id' => $quizVariable->id, 'score' => 33, 'is_passed' => false, 'taken_at' => now()->subDay()]);
 
         // ---------- Tugas dan pengumpulan ----------
@@ -206,9 +207,17 @@ class AdaptioSeeder extends Seeder
             'max_points' => 100,
         ]);
 
+        Assignment::create([
+            'classroom_id' => $classPhp->id,
+            'title' => 'Tugas 3: Fungsi Sederhana',
+            'instructions' => 'Buat sebuah fungsi PHP yang menjumlahkan dua angka lalu tampilkan hasilnya.',
+            'due_at' => now()->addDays(2),
+            'max_points' => 100,
+        ]);
+
         Submission::create([
             'assignment_id' => $task1->id,
-            'user_id' => $aulia->id,
+            'user_id' => $alexander->id,
             'text_answer' => '<?php $p = 5; $l = 3; echo $p * $l;',
             'link_url' => 'https://github.com/contoh/hitung-luas',
             'status' => 'graded',
@@ -234,7 +243,7 @@ class AdaptioSeeder extends Seeder
         ]);
         Discussion::create([
             'classroom_id' => $classPhp->id,
-            'user_id' => $aulia->id,
+            'user_id' => $alexander->id,
             'parent_id' => $announcement->id,
             'body' => 'Siap, Pak. Terima kasih!',
         ]);
@@ -245,8 +254,8 @@ class AdaptioSeeder extends Seeder
         Badge::create(['name' => 'Juara Kelas', 'description' => 'Mencapai 100 poin.', 'points_required' => 100]);
 
         DB::table('badge_user')->insert([
-            ['user_id' => $aulia->id, 'badge_id' => $starter->id, 'earned_at' => now()],
-            ['user_id' => $aulia->id, 'badge_id' => $diligent->id, 'earned_at' => now()],
+            ['user_id' => $alexander->id, 'badge_id' => $starter->id, 'earned_at' => now()],
+            ['user_id' => $alexander->id, 'badge_id' => $diligent->id, 'earned_at' => now()],
             ['user_id' => $bima->id, 'badge_id' => $starter->id, 'earned_at' => now()],
         ]);
     }

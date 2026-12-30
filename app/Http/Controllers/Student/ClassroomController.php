@@ -14,6 +14,9 @@ class ClassroomController extends Controller
     {
         $enrollments = auth()->user()->enrollments()
             ->with('classroom.course', 'classroom.teacher')
+            ->when(request('q'), fn ($q, $term) => $q->whereHas('classroom', fn ($c) => $c
+                ->where('name', 'like', "%{$term}%")
+                ->orWhereHas('course', fn ($k) => $k->where('title', 'like', "%{$term}%"))))
             ->latest('enrolled_at')
             ->get();
 

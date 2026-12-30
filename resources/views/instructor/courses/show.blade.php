@@ -6,7 +6,7 @@
 <div class="d-flex flex-wrap align-items-start gap-2 mb-4">
     <div class="me-auto">
         <div class="mb-1">
-            <span class="badge text-bg-light border">{{ $course->category->name ?? 'Tanpa kategori' }}</span>
+            <span class="badge border bg-body-secondary text-body">{{ $course->category->name ?? 'Tanpa kategori' }}</span>
             <span class="badge text-bg-{{ $course->is_published ? 'success' : 'secondary' }}">
                 {{ $course->is_published ? 'Terbit' : 'Draf' }}
             </span>
@@ -39,7 +39,7 @@
                         <td class="fw-semibold">{{ $module->title }}</td>
                         <td>
                             @php($icons = ['text' => 'bi-file-text', 'video' => 'bi-play-circle', 'pdf' => 'bi-file-earmark-pdf'])
-                            <span class="badge text-bg-light border">
+                            <span class="badge border bg-body-secondary text-body">
                                 <i class="bi {{ $icons[$module->content_type] }}"></i> {{ strtoupper($module->content_type) }}
                             </span>
                         </td>

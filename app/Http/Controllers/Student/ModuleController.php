@@ -33,7 +33,12 @@ class ModuleController extends Controller
         auth()->user()->completedModules()->toggle([$module->id]);
         $percent = ProgressService::refresh(auth()->user(), $classroom);
 
-        return back()->with('success', 'Progress belajarmu sekarang ' . $percent . '%.');
+        $message = 'Progress belajarmu sekarang ' . $percent . '%.';
+        if ($percent === 100) {
+            $message = 'Selamat! Semua modul selesai. Sertifikatmu tersedia di menu Sertifikat.';
+        }
+
+        return back()->with('success', $message);
     }
 
     private function check(Classroom $classroom, Module $module): void

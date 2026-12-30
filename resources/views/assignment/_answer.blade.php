@@ -2,7 +2,7 @@
 @if ($submission->text_answer)
     <div class="mb-3">
         <div class="text-secondary small mb-1">Jawaban teks</div>
-        <div class="p-3 bg-light rounded" style="white-space: pre-line">{{ $submission->text_answer }}</div>
+        <div class="p-3 bg-body-tertiary rounded" style="white-space: pre-line">{{ $submission->text_answer }}</div>
     </div>
 @endif
 @if ($submission->link_url)

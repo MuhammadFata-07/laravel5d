@@ -13,7 +13,8 @@ class DatabaseSeeder extends Seeder
         $this->call(ProdiSeeder::class);
         $this->call(PraktikumSeeder::class);
 
-        // Data contoh Adaptio
-        $this->call(AdaptioSeeder::class);
+        // Data contoh Ruang Kelas
+        $this->call(RuangKelasSeeder::class);
+        $this->call(DemoContentSeeder::class);
     }
 }

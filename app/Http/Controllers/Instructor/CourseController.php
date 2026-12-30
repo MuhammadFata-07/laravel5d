@@ -14,6 +14,7 @@ class CourseController extends Controller
         $courses = auth()->user()->courses()
             ->with('category')
             ->withCount(['modules', 'classrooms'])
+            ->when(request('q'), fn ($q, $term) => $q->where('title', 'like', "%{$term}%"))
             ->latest()
             ->get();
 

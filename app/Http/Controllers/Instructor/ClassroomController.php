@@ -16,6 +16,10 @@ class ClassroomController extends Controller
         $classrooms = auth()->user()->taughtClassrooms()
             ->with('course')
             ->withCount('students')
+            ->when(request('q'), fn ($q, $term) => $q->where(function ($w) use ($term) {
+                $w->where('name', 'like', "%{$term}%")
+                    ->orWhereHas('course', fn ($c) => $c->where('title', 'like', "%{$term}%"));
+            }))
             ->latest()
             ->get();
 
