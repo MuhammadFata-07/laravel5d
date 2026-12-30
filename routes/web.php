@@ -1,19 +1,26 @@
 <?php
 
 use App\Http\Controllers\PeriodeController;
-use App\Http\Controllers\ProdiController;
 use App\Http\Controllers\PraktikumController;
+use App\Http\Controllers\ProdiController;
 use Illuminate\Support\Facades\Route;
 
-// Route::get('/', function () {
-//     return view('welcome');
-// });
+/*
+|--------------------------------------------------------------------------
+| Rute fitur Ruang Kelas
+|--------------------------------------------------------------------------
+| Setiap file di folder routes/features dimuat otomatis, jadi fitur baru
+| cukup menambah file di sana tanpa mengubah file ini lagi.
+*/
+foreach (glob(__DIR__ . '/features/*.php') as $file) {
+    require $file;
+}
 
-
-Route::get('/', function () {
-    return view('dashboard');
-});
-Route::view('/dashboard', 'dashboard')->name('dashboard');
+/*
+|--------------------------------------------------------------------------
+| Bawaan project dosen (dipertahankan agar tidak ada yang rusak)
+|--------------------------------------------------------------------------
+*/
 Route::view('/tables', 'tables')->name('tables');
 Route::view('/edit', 'edit')->name('edit');
 
